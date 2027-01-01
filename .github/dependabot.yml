@@ -8,6 +8,12 @@ updates:
       time: "06:00"
       timezone: Europe/Rome
     open-pull-requests-limit: 5
+    # semantic-release 26 needs @semantic-release/npm 14 (Node >=26.13) while
+    # gradle-semantic-release-plugin 1.10.3 peers semantic-release ^24 || ^25.
+    # Drop this ignore once the plugin declares support for 26.
+    ignore:
+      - dependency-name: "semantic-release"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-patch:
         patterns:
